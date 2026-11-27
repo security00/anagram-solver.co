@@ -2,6 +2,42 @@
   "_doc": "Curated /anagram/<letters> pages. See doc/puzzle-pages.md. Add only queries with GSC 28-day impressions >= 100. Never invent numbers: use the exact GSC figure in gscImpressions28d, from the GSC export (gscSource/gscWindow). gscClicks28d is the export's 28-day clicks; `clicks` is clicks since addedOn and drives the 60-day noindex rule. Hard cap: 50 entries (enforced by lib/puzzleWords.test.ts).",
   "entries": [
     {
+      "letters": "ironweb",
+      "addedOn": "2026-11-27",
+      "gscQuery": "ironweb anagram",
+      "gscSource": "GSC Web / exact page https://anagram-solver.co/tools/word-finder / Queries / all countries and devices",
+      "gscWindow": "2026-10-29..2026-11-25",
+      "gscImpressions28d": null,
+      "gscImpressionsLowerBound28d": 100,
+      "clicks": null,
+      "clicksCheckedOn": null,
+      "noindex": false
+    },
+    {
+      "letters": "nchaeirdn",
+      "addedOn": "2026-11-27",
+      "gscQuery": "nchaeirdn anagram",
+      "gscSource": "GSC Web / exact page https://anagram-solver.co/tools/word-finder / Queries / all countries and devices",
+      "gscWindow": "2026-10-29..2026-11-25",
+      "gscImpressions28d": null,
+      "gscImpressionsLowerBound28d": 100,
+      "clicks": null,
+      "clicksCheckedOn": null,
+      "noindex": false
+    },
+    {
+      "letters": "lairoutt",
+      "addedOn": "2026-11-27",
+      "gscQuery": "lairoutt anagram",
+      "gscSource": "GSC Web / exact page https://anagram-solver.co/tools/word-finder / Queries / all countries and devices",
+      "gscWindow": "2026-10-29..2026-11-25",
+      "gscImpressions28d": null,
+      "gscImpressionsLowerBound28d": 100,
+      "clicks": null,
+      "clicksCheckedOn": null,
+      "noindex": false
+    },
+    {
       "letters": "soldpie",
       "addedOn": "2026-10-17",
       "gscQuery": "soldpie anagram",

@@ -168,6 +168,14 @@ export default function WordFinderPage() {
             <em> CAR</em> and <em>ERA</em>. Sort by length and the full anagrams appear first.
           </p>
 
+          <h2>Worked anagrams</h2>
+          <p>These scrambles use every letter once. Open an answer to see the shorter words you can also make.</p>
+          <ul>
+            <li><Link href="/anagram/ironweb">IRONWEB</Link> rearranges to BROWNIE.</li>
+            <li><Link href="/anagram/nchaeirdn">NCHAEIRDN</Link> rearranges to HINDRANCE, using both Ns.</li>
+            <li><Link href="/anagram/lairoutt">LAIROUTT</Link> rearranges to TUTORIAL, using both Ts.</li>
+          </ul>
+
           <h2>When to Use Each Tool</h2>
           <ul>
             <li>

@@ -15,6 +15,7 @@ export type PuzzleEntry = {
   addedOn: string;
   gscWindow: string;
   gscImpressions28d: number | null;
+  gscImpressionsLowerBound28d?: number;
   gscImpressionsNote?: string;
   gscQuery?: string;
   gscSource?: string;
@@ -89,7 +90,8 @@ export function solvePuzzle(letters: string): PuzzleSolution {
 }
 
 export function qualifies(entry: PuzzleEntry): boolean {
-  const impressions = entry.gscImpressions28d ?? (entry.gscImpressionsNote ? RELAYED_RANGE_MIN : 0);
+  const impressions = entry.gscImpressions28d ?? entry.gscImpressionsLowerBound28d
+    ?? (entry.gscImpressionsNote ? RELAYED_RANGE_MIN : 0);
   if (impressions < MIN_IMPRESSIONS) return false;
   const s = solvePuzzle(entry.letters);
   return s.answers.length >= 1 && s.shorterCount >= MIN_SHORTER_WORDS;

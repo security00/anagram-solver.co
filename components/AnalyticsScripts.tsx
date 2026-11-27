@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
+import { usePathname } from 'next/navigation';
 
-const CONSENT_KEY = 'anagram-analytics-consent';
+import { ANALYTICS_CONSENT_KEY as CONSENT_KEY } from '@/lib/phraseAnalytics';
 const MEASUREMENT_ID = 'G-5G76PLCMD6';
 const ADSENSE_CLIENT = 'ca-pub-1548791648803369';
 
@@ -13,13 +14,21 @@ function injectMeasurement() {
   };
   win.dataLayer = win.dataLayer || [];
   if (typeof win.gtag !== 'function') {
-    win.gtag = (...args: unknown[]) => {
-      win.dataLayer?.push(args);
+    win.gtag = function gtag() {
+      // Google's command queue distinguishes Arguments objects from ordinary arrays.
+      // eslint-disable-next-line prefer-rest-params
+      win.dataLayer?.push(arguments);
     };
-    win.gtag('js', new Date());
-    win.gtag('config', MEASUREMENT_ID, { anonymize_ip: true });
+  }
+  // Shared solver URLs can contain names, clues and other user-entered text.
+  win.gtag('set', 'page_location', window.location.origin + window.location.pathname);
+  if (document.referrer) {
+    const referrer = new URL(document.referrer);
+    win.gtag('set', 'page_referrer', referrer.origin + referrer.pathname);
   }
   if (!document.getElementById('ga-loader')) {
+    win.gtag('js', new Date());
+    win.gtag('config', MEASUREMENT_ID, { anonymize_ip: true });
     const ga = document.createElement('script');
     ga.id = 'ga-loader';
     ga.async = true;
@@ -49,18 +58,20 @@ function subscribeToConsent(onChange: () => void): () => void {
 }
 
 function readConsent(): Consent {
-  const saved = window.localStorage.getItem(CONSENT_KEY);
-  if (saved === 'accepted' || saved === 'declined') return saved;
-
   const globalPrivacyControl = (navigator as Navigator & {
     globalPrivacyControl?: boolean;
   }).globalPrivacyControl;
-  return globalPrivacyControl || navigator.doNotTrack === '1'
-    ? 'declined'
-    : 'unknown';
+  if (globalPrivacyControl || navigator.doNotTrack === '1') return 'declined';
+  try {
+    const saved = window.localStorage.getItem(CONSENT_KEY);
+    return saved === 'accepted' || saved === 'declined' ? saved : 'unknown';
+  } catch {
+    return 'declined';
+  }
 }
 
 export default function AnalyticsScripts() {
+  const pathname = usePathname();
   const consent = useSyncExternalStore<Consent | null>(
     subscribeToConsent,
     readConsent,
@@ -73,29 +84,8 @@ export default function AnalyticsScripts() {
     (window as unknown as Record<string, boolean>)[`ga-disable-${MEASUREMENT_ID}`] = consent !== 'accepted';
     if (consent !== 'accepted') return;
 
-    let started = false;
-    const start = () => {
-      if (started) return;
-      started = true;
-      injectMeasurement();
-    };
-    window.addEventListener('pointerdown', start, { once: true });
-    window.addEventListener('keydown', start, { once: true });
-    if (typeof window.requestIdleCallback === 'function') {
-      const idleId = window.requestIdleCallback(start, { timeout: 2500 });
-      return () => {
-        window.cancelIdleCallback(idleId);
-        window.removeEventListener('pointerdown', start);
-        window.removeEventListener('keydown', start);
-      };
-    }
-    const timeoutId = window.setTimeout(start, 800);
-    return () => {
-      window.clearTimeout(timeoutId);
-      window.removeEventListener('pointerdown', start);
-      window.removeEventListener('keydown', start);
-    };
-  }, [consent]);
+    injectMeasurement();
+  }, [consent, pathname]);
 
   const saveChoice = (choice: Exclude<Consent, 'unknown'>) => {
     window.localStorage.setItem(CONSENT_KEY, choice);
@@ -128,7 +118,7 @@ export default function AnalyticsScripts() {
             </button>
           </div>
           <p className="mt-2 text-xs leading-5 text-[#52657d]">
-            This site uses optional Google Analytics only if you allow it. Word-solving tools always work without analytics.
+            Allow Google Analytics to measure tool use and Google AdSense to load ads? You can use every solver with either choice.
           </p>
           <div className="mt-3 flex items-center justify-end gap-2">
             <button

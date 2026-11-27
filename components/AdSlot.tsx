@@ -14,6 +14,7 @@ export default function AdSlot({
   const insRef = useRef<HTMLModElement>(null);
 
   useEffect(() => {
+    if (!slotId) return;
     const push = () => {
       const ins = insRef.current;
       if (!ins || ins.dataset.adPushed === '1') return;
@@ -30,7 +31,9 @@ export default function AdSlot({
     push();
     window.addEventListener('ads-ready', push);
     return () => window.removeEventListener('ads-ready', push);
-  }, []);
+  }, [slotId]);
+
+  if (!slotId) return null;
 
   return (
     <aside className="ad-reserve" aria-label="Advertisement">
@@ -43,7 +46,7 @@ export default function AdSlot({
           data-ad-client={ADSENSE_CLIENT}
           data-ad-format="auto"
           data-full-width-responsive="true"
-          {...(slotId ? { 'data-ad-slot': slotId } : {})}
+          data-ad-slot={slotId}
         />
       </div>
     </aside>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import RecentSearches from '@/components/RecentSearches';
+import { trackPhraseEvent } from '@/lib/phraseAnalytics';
 import { calculateScore, parsePhraseWords, type PhraseWordCount } from '@/lib/anagramSolver';
 import { getPhraseDailyChallenge } from '@/lib/dailyChallenge';
 import { readRecentSearches, rememberSearch } from '@/lib/searchHistory';
@@ -109,6 +110,9 @@ export default function MultipleWordsAnagramTool({
       });
 
       setResults(sortedResults);
+      if (sortedResults.length) trackPhraseEvent('phrase_results_found');
+      else if (outcome.truncated) trackPhraseEvent('phrase_search_limited');
+      else trackPhraseEvent('phrase_no_results');
       if (outcome.truncated) {
         setTruncationMessage(
           outcome.stopReason === 'result-limit'
@@ -117,6 +121,7 @@ export default function MultipleWordsAnagramTool({
         );
       }
     } catch (searchError) {
+      trackPhraseEvent('phrase_search_error');
       setResults([]);
       setError(
         searchError instanceof Error
@@ -144,9 +149,19 @@ export default function MultipleWordsAnagramTool({
     void executeSolve(input);
   };
 
-  const handleCopy = (phrase: string) => {
+  const retryWithShorterWords = () => {
+    setMinWordLength(2);
+    void executeSolve(input, wordCount, 2);
+  };
+
+  const handleCopy = async (phrase: string) => {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      void navigator.clipboard.writeText(phrase);
+      try {
+        await navigator.clipboard.writeText(phrase);
+      } catch {
+        return;
+      }
+      trackPhraseEvent('phrase_result_copied');
       setCopiedPhrase(phrase);
       setTimeout(() => {
         setCopiedPhrase((curr) => (curr === phrase ? null : curr));
@@ -663,9 +678,16 @@ export default function MultipleWordsAnagramTool({
             </div>
           )}
 
-          {results.length === 0 && hasSearched && !loading && (
+          {results.length === 0 && hasSearched && !loading && !error && !truncationMessage && (
             <div className="py-8 text-center text-[#687b91]">
-              <p>No multi-word anagrams found. Try a longer phrase, fewer words, a lower minimum length, common names, or the full dictionary.</p>
+              <p>No phrases matched these letters and filters.</p>
+              {minWordLength > 2 && input.trim() ? (
+                <button type="button" onClick={retryWithShorterWords} className="tool-secondary-button mt-3">
+                  Try again with 2-letter words
+                </button>
+              ) : (
+                <p>Try removing a required word or switching to the extended dictionary.</p>
+              )}
             </div>
           )}
 

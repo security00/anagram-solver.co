@@ -6,10 +6,11 @@ import { getCanonicalUrl } from '@/lib/siteUrl';
 
 export const revalidate = false;
 
+const description = 'Find free multiple word anagrams using every letter. Choose exactly 2, 3 or 4 words, include a known word, and copy a phrase that fits your puzzle.';
+
 export const metadata: Metadata = {
   title: 'Anagram Solver Multiple Words (Free) | Instant 2 & 3 Word Finder',
-  description:
-    'Instantly solve multiple word anagrams from any letters or phrases. Free multi-word anagram solver that finds exact 2-word and 3-word phrase combinations.',
+  description,
   keywords: [
     'anagram solver multiple words',
     'multiple word anagram solver',
@@ -24,16 +25,14 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Anagram Solver Multiple Words (Free) | Instant 2 & 3 Word Finder',
-    description:
-      'Instantly solve multiple word anagrams from any letters or phrases. Free multi-word anagram solver that finds exact 2-word and 3-word phrase combinations.',
+    description,
     url: getCanonicalUrl('/tools/multiple-words'),
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Anagram Solver Multiple Words (Free) | Instant 2 & 3 Word Finder',
-    description:
-      'Instantly solve multiple word anagrams from any letters or phrases. Free multi-word anagram solver that finds exact 2-word and 3-word phrase combinations.',
+    description,
   },
 };
 
@@ -84,8 +83,7 @@ export default function MultipleWordsPage() {
       applicationCategory: 'GameApplication',
       operatingSystem: 'Any',
       url: getCanonicalUrl('/tools/multiple-words'),
-      description:
-        'Free online multiple word anagram solver that finds exact two-word and three-word phrase anagrams from letters and names.',
+      description,
       offers: {
         '@type': 'Offer',
         price: '0',
@@ -120,7 +118,7 @@ export default function MultipleWordsPage() {
         ]}
         eyebrow="Multi-word solver"
         title="Multiple Word Anagram Solver"
-        description="Find exact 2-word and 3-word anagram phrases from your letters, names, and puzzle clues. 100% free, runs instantly in your browser, and uses every letter exactly once."
+        description="Turn your letters into exactly 2, 3 or 4 words. If you know one word in the answer, enter it under Must include. Every result uses all your letters."
         heroContent={<MultipleWordsAnagramTool />}
       >
         <InnerContent wide>

@@ -146,8 +146,8 @@ export default function PrivacyPage() {
           <p>
             We use Google Analytics 4 to gather aggregated, anonymized traffic insights, such as page
             popularity, device categories, and general session duration. IP anonymization is enabled by
-            default. Google Analytics and AdSense scripts load only after you choose Allow, or after a later
-            idle moment once that choice is saved. If you decline, or if your browser sends Global Privacy
+            default. Google Analytics and AdSense scripts load after you choose Allow. If you decline,
+            or if your browser sends Global Privacy
             Control (GPC) or Do Not Track (DNT), those scripts are not requested.
           </p>
 
