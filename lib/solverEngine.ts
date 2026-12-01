@@ -25,6 +25,7 @@ export type WordSearchRequest = {
   maxLength?: number;
   prefix?: string;
   suffix?: string;
+  contains?: string;
 };
 
 export type WordSearchOutcome = {
@@ -65,6 +66,7 @@ export function runWordSearch(
   const maxLength = Math.max(minLength, request.maxLength ?? Number.POSITIVE_INFINITY);
   const prefix = normalizeLetters(request.prefix ?? '');
   const suffix = normalizeLetters(request.suffix ?? '');
+  const contains = normalizeLetters(request.contains ?? '');
   const matchesRack = createWordFromLettersMatcher(request.input);
 
   let words: string[];
@@ -92,6 +94,7 @@ export function runWordSearch(
     (word) =>
       word.length >= minLength &&
       word.length <= maxLength &&
+      word.includes(contains) &&
       (!prefix || word.startsWith(prefix)) &&
       (!suffix || word.endsWith(suffix))
   );

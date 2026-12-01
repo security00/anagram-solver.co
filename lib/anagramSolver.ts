@@ -174,6 +174,22 @@ export function calculateRackScore(word: string, rack: string): number {
   return scoreRack(word, rack, LETTER_SCORES);
 }
 
+// The caller supplies only the letters newly placed on the board.
+export function describeRackPlay(placed: string, rack: string) {
+  const remaining = [...rack.toUpperCase().replace(/\*/g, '?').replace(/[^A-Z?]/g, '')];
+  const blanks: string[] = [];
+  for (const letter of placed.toUpperCase()) {
+    let index = remaining.indexOf(letter);
+    if (index === -1) {
+      index = remaining.indexOf('?');
+      if (index === -1) return null;
+      blanks.push(letter);
+    }
+    remaining.splice(index, 1);
+  }
+  return { remaining: remaining.join(''), blanks: blanks.join('') };
+}
+
 export function calculateWwfStyleRackScore(word: string, rack: string): number {
   return scoreRack(word, rack, WWF_STYLE_SCORES);
 }

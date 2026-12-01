@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
 import { runWordSearch } from './solverEngine';
+import { describeRackPlay } from './anagramSolver';
+
+it('uses matching tiles before blanks and preserves unplayed tiles', () => {
+  expect(describeRackPlay('eel', '*eLt')).toEqual({ remaining: 'T', blanks: 'E' });
+  expect(describeRackPlay('el', '*eLt')).toEqual({ remaining: '?T', blanks: '' });
+});
 
 const dictionary = new Set([
   'a',
@@ -14,6 +20,13 @@ const dictionary = new Set([
 ]);
 
 describe('runWordSearch', () => {
+  it('applies a contained-letter constraint before limiting rack results', () => {
+    const result = runWordSearch(new Set(['axe', 'ax', 'at']), {
+      input: 'axet', operation: 'scrabble', contains: 'T', sortBy: 'score', limit: 1,
+    });
+    expect(result).toEqual({ words: ['at'], total: 1, truncated: false });
+  });
+
   it('keeps exact anagrams distinct from words made from available letters', () => {
     expect(
       runWordSearch(dictionary, {

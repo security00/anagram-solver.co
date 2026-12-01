@@ -9,9 +9,9 @@ export const dynamic = 'force-static';
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: 'Scrabble Solver & Scrabble Anagram Finder (With Points)',
+  title: 'Scrabble Solver & Anagram Finder for Rack Letters',
   description:
-    'Free Scrabble solver: enter your rack, add blanks with ? or *, and get every playable word and Scrabble anagram sorted by points. Board hooks supported.',
+    'Enter your letters in the Scrabble solver to find words ranked by rack points. Add blank tiles or fixed board letters and see which tiles each play leaves.',
   keywords: [
     'scrabble solver',
     'scrabble word finder',
@@ -24,17 +24,17 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: getCanonicalUrl('/tools/scrabble-solver') },
   openGraph: {
-    title: 'Scrabble Solver & Scrabble Anagram Finder (With Points)',
+    title: 'Scrabble Solver & Anagram Finder for Rack Letters',
     description:
-      'Free Scrabble solver: enter your rack, add blanks with ? or *, and get every playable word and Scrabble anagram sorted by points. Board hooks supported.',
+      'Enter your letters in the Scrabble solver to find words ranked by rack points. Add blank tiles or fixed board letters and see which tiles each play leaves.',
     url: getCanonicalUrl('/tools/scrabble-solver'),
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Scrabble Solver & Scrabble Anagram Finder (With Points)',
+    title: 'Scrabble Solver & Anagram Finder for Rack Letters',
     description:
-      'Free Scrabble solver: enter your rack, add blanks with ? or *, and get every playable word and Scrabble anagram sorted by points. Board hooks supported.',
+      'Enter your letters in the Scrabble solver to find words ranked by rack points. Add blank tiles or fixed board letters and see which tiles each play leaves.',
   },
 };
 
@@ -42,7 +42,7 @@ const faqs = [
   {
     question: 'What is a Scrabble anagram solver?',
     answer:
-      'A Scrabble anagram solver unscrambles the tiles on your rack into every valid word you could play. It shows full-rack anagrams (all seven tiles, the 50-point bingo) as well as every shorter word, so you can compare options by points before you place a tile.',
+      'A Scrabble anagram solver unscrambles the tiles on your rack into candidate words from an English word list. It shows full-rack anagrams (all seven tiles, the 50-point bingo) as well as every shorter word, so you can compare options by points before you place a tile.',
   },
   {
     question: 'How do I find a bingo (a word that uses all 7 tiles)?',
@@ -62,12 +62,12 @@ const faqs = [
   {
     question: 'How do Prefix and Suffix filters help on a game board?',
     answer:
-      'Prefix and suffix filters allow you to anchor your rack tiles to existing letters on the game board. For example, if an open "RE-" exists on the board, type "RE" into the Prefix box to find every word you can hook into.',
+      'Prefix and suffix filters allow you to anchor your rack tiles to existing letters on the game board. For example, if an open "RE-" exists on the board, type "RE" into the Prefix box to find matching words you can build from that starting point.',
   },
   {
     question: 'How are word points calculated?',
     answer:
-      'Scores reflect standard English tile values (e.g., A=1, D=2, B=3, F=4, K=5, J=8, Q=10). The solver sums face tile values directly; board multipliers (Double/Triple Word and Letter scores) and 50-point Bingo bonuses must be applied on your physical board.',
+      'Scores reflect standard English tile values (e.g., A=1, D=2, B=3, F=4, K=5, J=8, Q=10). The solver adds the face values of the tiles you place from your rack. Add existing board tiles, premiums, cross-words and any bingo bonus when scoring the full move.',
   },
   {
     question: 'Is this letter rack word finder free and private?',
@@ -137,7 +137,7 @@ export default function ScrabbleSolverPage() {
     <InnerPageShell
       eyebrow="Word tools"
       title="Scrabble Solver &amp; Anagram Finder"
-      description="Unscramble your Scrabble rack into every playable word, including blanks, with base tile points for each result."
+      description="Enter your rack letters and use ? for a blank. Find words by rack points, then open a word to see which tiles you would keep."
       heroContent={<ScrabbleSolverTool />}
     >
       <InnerContent wide>
@@ -160,7 +160,7 @@ export default function ScrabbleSolverPage() {
             <p>
               The spelling source is open SCOWL/English Speller Database data. The displayed total is the sum
               of rack tile values, with blanks worth zero points. Board premiums, cross-words, regional rules,
-              and 50-point Bingo bonuses are applied on your physical game board.
+              and 50-point bingo bonuses are applied on your physical game board.
             </p>
           </div>
         </div>
@@ -171,7 +171,7 @@ export default function ScrabbleSolverPage() {
             <li><strong>Enter your rack.</strong> Type up to the seven tiles you hold, for example <code>AEIRSTN</code>.</li>
             <li><strong>Add blanks.</strong> Type <code>?</code> or <code>*</code> for each blank tile. Blanks score zero.</li>
             <li><strong>Hook onto the board.</strong> Put letters already on the board in the Prefix or Suffix box.</li>
-            <li><strong>Pick the best play.</strong> Results show the base tile points, so compare the top words, then apply board premiums yourself.</li>
+            <li><strong>Pick the best play.</strong> Results show the base tile points, so open a word to check which tiles it leaves. Add board letters, premiums and bonuses when scoring the move.</li>
           </ol>
 
           <h2>Scrabble Anagrams vs. Shorter Words</h2>
